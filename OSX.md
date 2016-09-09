@@ -26,3 +26,8 @@ add this in ~/.zshenv
 ```
 /usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:$HOME/.composer/vendor/bin/
 ```
+
+## Symlink folder
+```
+ln -s [Source] [Target]
+```
