@@ -14,3 +14,11 @@ ls -la
 ```
 cd /
 ```
+
+- Get system variables
+```
+echo $PATH
+```
+
+## Resources
+- [Edit system variables $PATH](http://askubuntu.com/questions/60218/how-to-add-a-directory-to-my-path)
