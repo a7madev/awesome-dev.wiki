@@ -1,5 +1,3 @@
-# WordPress Security
-
 * Update WordPress to latest version
 * Update all plugins
 * Update all themes
