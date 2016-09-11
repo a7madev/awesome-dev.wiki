@@ -9,9 +9,8 @@
 * Enforce HTTPS if possible
 * Use CloudFlare if possible
 
-> - Caching
-> Note: Enable development mode to disable caching feature
-> - Firewall + Intrusion Prevention System
+> - Caching: Enable development mode to disable caching feature
+> - Firewall + Intrusion Detection/Prevention System
 > - HTTPS
 
 * Domain Privacy (From Whois)
