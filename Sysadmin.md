@@ -168,7 +168,35 @@ sudo apachectl restart
 
 ***
 
+# Auto Deployment using Git
+## GitHub or BitBucket Connection
+Add the SSH to your repo deployment settings (as root and your user)
+```
+ssh-keygen -C "admin@example.com"
+cat ~/.ssh/id_rsa.pub
+```
+```
+sudo ssh-keygen -C "admin@example.com"
+sudo cat root/.ssh/id_rsa.pub
+```
+
+## Create Folders
+```
+sudo mkdir -p /var/www/example.com/public_html
+cd /var/www/example.com/
+```
+
+## Clone project
+```
+git clone --mirror git@bitbucket.org:USERNAME/REPONAME.git repo
+cd repo
+GIT_WORK_TREE=/srv/users/serverpilot/apps/APPNAME/public git checkout -f master
+```
+
+***
+
 # Resources
 - [How To Install Linux, Apache, MySQL, PHP (LAMP) stack On CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
 - [Running Composer returns: “Could not open input file: composer.phar”](http://stackoverflow.com/questions/21670709/running-composer-returns-could-not-open-input-file-composer-phar/32963906#32963906)
 - [How To Set Up Apache Virtual Hosts on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-centos-7)
+- [How to Automatically Deploy a Git Repo from Bitbucket](https://serverpilot.io/community/articles/how-to-automatically-deploy-a-git-repo-from-bitbucket.html)
