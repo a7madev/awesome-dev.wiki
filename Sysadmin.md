@@ -84,6 +84,36 @@ create database my_db;
 exit
 ```
 
+### MySQL Remote Access
+```
+sudo nano /etc/my.cnf
+```
+If it doesnt exist
+```
+sudo mv /etc/my.cnf /etc/my.bak
+sudo cp /usr/share/mysql/my-medium.cnf /etc/my.cnf
+service mysql start
+```
+Comment
+```
+#skip-networking
+#bind-address = <some ip-address>
+```
+
+Restart mariadb
+```
+sudo service mariadb restart
+sudo systemctl start mariadb
+```
+Then
+```
+mysql -u root -p
+select User, Host FROM mysql.user;
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'my_password';
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
+CREATE USER 'admin'@'%' IDENTIFIED BY 'my_password';
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;```
+
 ## PHP
 ## Add packages
 ```
@@ -206,3 +236,6 @@ GIT_WORK_TREE=/srv/users/serverpilot/apps/APPNAME/public git checkout -f master
 - [Running Composer returns: “Could not open input file: composer.phar”](http://stackoverflow.com/questions/21670709/running-composer-returns-could-not-open-input-file-composer-phar/32963906#32963906)
 - [How To Set Up Apache Virtual Hosts on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-centos-7)
 - [How to Automatically Deploy a Git Repo from Bitbucket](https://serverpilot.io/community/articles/how-to-automatically-deploy-a-git-repo-from-bitbucket.html)
+- [Configuring MariaDB for Remote Client Access](https://mariadb.com/kb/en/mariadb/configuring-mariadb-for-remote-client-access/)
+- [How To Set Up a Remote Database to Optimize Site Performance with MySQL](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-remote-database-to-optimize-site-performance-with-mysql)
+- [Serverpilot Connect to MySQL Remotely](https://serverpilot.io/community/articles/connect-to-mysql-remotely.html)
