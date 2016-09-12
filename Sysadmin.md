@@ -36,6 +36,12 @@ ping www.google.com
 ip addr show eth0 | grep inet | awk '{ print $2; }' | sed 's/\/.*$//'
 ```
 
+## Firewall
+```
+iptables -A INPUT -i eth0 -p tcp -m tcp --dport 3306 -j ACCEPT
+iptables -A INPUT -i eth0 -p tcp -m tcp --dport 21 -j ACCEPT
+```
+
 ***
 
 # LAMP
