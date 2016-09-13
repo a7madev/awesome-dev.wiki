@@ -85,6 +85,7 @@ exit
 ```
 
 ### MySQL Remote Access
+(Optional)
 ```
 sudo nano /etc/my.cnf
 ```
@@ -105,14 +106,15 @@ Restart mariadb
 sudo service mariadb restart
 sudo systemctl start mariadb
 ```
-Then
+(Required)
 ```
 mysql -u root -p
 select User, Host FROM mysql.user;
 CREATE USER 'admin'@'localhost' IDENTIFIED BY 'my_password';
 GRANT ALL PRIVILEGES ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
 CREATE USER 'admin'@'%' IDENTIFIED BY 'my_password';
-GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;```
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;
+```
 
 ## PHP
 ## Add packages
